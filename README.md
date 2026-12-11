@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="README.ko.md">한국어</a> · <a href="https://youtu.be/Yxw6hL3c57o">Watch 2-min demo</a> · <a href="docs/design.md">Design</a> · <a href="#try-it-in-a-minute">Try it</a>
+  <a href="README.ko.md">한국어</a> · <a href="https://youtu.be/Boa71DiH6yY">Watch 2-min demo</a> · <a href="docs/design.md">Design</a> · <a href="#try-it-in-a-minute">Try it</a>
 </p>
 
 A chat assistant stops at the edge of its sandbox, and a coding session ends when you close it. Run several agents yourself and you become the bottleneck: you track every project in your head, paste keys into prompts, and approve things you did not read.
@@ -35,7 +35,7 @@ Artemis is a home that keeps working while you are away. One process on your com
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/Yxw6hL3c57o"><strong>Watch the 2-minute demo film (YouTube) ↗</strong></a>
+  <a href="https://youtu.be/Boa71DiH6yY"><strong>Watch the 2-minute demo film (YouTube) ↗</strong></a>
 </p>
 
 ## What it does
