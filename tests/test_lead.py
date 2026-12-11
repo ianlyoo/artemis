@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from artemis.agents import OS_NAME
+from artemis.broker import CHOICE, _validate
 from artemis.lead import LeadRunner, instructions
 from artemis.roles import Role, WorkflowError
 
@@ -178,7 +179,9 @@ class MockLead(unittest.TestCase):
                                                 "brief": "Add a --json flag to shop", "kind": "code", "checks": [],
                                                 "files": []})
         self.assertEqual(made[2]["arguments"]["kind"], "choice")
-        self.assertEqual(made[2]["arguments"]["options"], ["Go ahead", "Not now"])
+        self.assertEqual(made[2]["arguments"]["options"], [{"id": "go", "label": "Go ahead"},
+                                                           {"id": "no", "label": "Not now"}])
+        _validate(made[2]["arguments"], CHOICE, "ask")   # the real tool's schema: 0.4.1 sent bare strings, which it refuses
         said = home.ledger.messages()[-1]
         self.assertEqual(said["role"], "lead")
         self.assertTrue(said["text"].startswith("mock lead (no AI): 1 task(s) for shop:"))

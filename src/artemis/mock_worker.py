@@ -253,7 +253,8 @@ def lead(tools, prompt: str) -> str:
         rows.append(f"#{number} {title} · check: {label}")
     for interrupt, what in steps.asks:
         card = _result(tools.call("ask", {"kind": "choice", "what": what, "why": f"{interrupt}: {WHY[interrupt]}",
-                                          "options": ["Go ahead", "Not now"]})).get("card")
+                                          "options": [{"id": "go", "label": "Go ahead"},
+                                                      {"id": "no", "label": "Not now"}]})).get("card")
         rows.append(f"{what} waits for you (card {card}): {WHY[interrupt]}")
     head = f"mock lead (no AI): {len(steps.tasks)} task(s) for {name}" + (", in parallel" if len(steps.tasks) > 1 else "")
     return "\n".join([head + ":", *(f"  {row}" for row in rows)])
